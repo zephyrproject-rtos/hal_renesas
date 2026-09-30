@@ -244,4 +244,10 @@ if(CONFIG_HAS_RENESAS_RX_FSP)
 			fsp/src/r_gpt/r_gpt.c
 		)
 	endif()
+
+	if(CONFIG_USE_RX_FSP_CANFDG)
+		zephyr_library_sources(
+			fsp/src/r_canfdg/r_canfdg.c
+		)
+	endif()
 endif()
