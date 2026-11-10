@@ -190,4 +190,19 @@ static void bsp_prv_software_delay_loop (volatile uint32_t loop_cnt)
  #endif
 }
 
+#elif defined(__GNUC__)
+
+static void bsp_prv_software_delay_loop (volatile uint32_t loop_cnt)
+{
+    __asm__ volatile (
+        "loop_label%=:             \n"
+        "    nop                 \n"
+        "    nop                 \n"
+        "loop %0, loop_label%=      "
+         : "+r" (loop_cnt)
+         :
+         : "memory"
+    );
+}
+
 #endif

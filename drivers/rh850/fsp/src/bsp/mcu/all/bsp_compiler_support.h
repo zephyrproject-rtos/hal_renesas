@@ -223,7 +223,7 @@
  #define BSP_PRAGMA_SECTION_ROM_DATA              rodata                                                 ///< Read-only data section
  #define BSP_PRAGMA_SECTION_BSS                   bss                                                    ///< BSS section
  #define BSP_PRAGMA_SECTION_TEXT                  text                                                   ///< Text/code section
- #define BSP_PRAGMA_PLACE_IN_SECTION(sec, name)    BSP_PRAGMA_HELPER(clang section sec = name)           ///< Place symbol in section
+ #define BSP_PRAGMA_PLACE_IN_SECTION(sec, name)   BSP_PRAGMA_HELPER(ghs section sec = name)             ///< Place symbol in section
 
  #define BSP_PRAGMA_MEMORY_ATTRIBUTE_SMALL                                                               ///< Small  memory attribute
  #define BSP_PRAGMA_MEMORY_ATTRIBUTE_MEDIUM                                                              ///< Medium memory attribute
@@ -235,6 +235,9 @@
  #define BSP_FORCE_INLINE                         __attribute__((always_inline))                         ///< Force inline for functions
  #define BSP_NO_INLINE                            __attribute__((noinline))                              ///< Prevent function inlining
  #define BSP_ALIGN_VARIABLE(x)                     __attribute__((aligned(x)))                           ///< Force variable alignment to x-byte boundary
+
+ #define BSP_SECTION_FENMI_TEXT                   "FENMI.text"                                           ///< Section name for FENMI handler code
+ #define BSP_SECTION_FEINT_TEXT                   "FEINT.text"                                           ///< Section name for FEINT handler code
 
  #define BSP_SECTION_STACK_PE0_BSS                ".pe0_stack.bss"                                       ///< Section name for stack (PE0)
  #define BSP_SECTION_STACK_PE1_BSS                ".pe1_stack.bss"                                       ///< Section name for stack (PE1)
