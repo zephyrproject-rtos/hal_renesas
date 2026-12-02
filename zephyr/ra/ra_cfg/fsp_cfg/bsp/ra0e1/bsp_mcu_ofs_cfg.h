@@ -9,7 +9,9 @@
 #ifndef BSP_MCU_OFS_CFG_H_
 #define BSP_MCU_OFS_CFG_H_
 #ifndef BSP_CFG_OPTION_SETTING_OFS0
-#define OFS_IWDT (0xFFFFA001 | 1 << 1 | 3 << 2 | 15 << 4 | 3 << 8 | 3 << 10 | 1 << 12 | 1 << 14)
+/* RA0E1 OFS0 has no WDT field: bits 31:15 are all reserved and written as 1 */
+#define OFS_IWDT_BASE 0xFFFFA001
+#include "../bsp_mcu_ofs_iwdt.h"
 #define BSP_CFG_OPTION_SETTING_OFS0  (OFS_IWDT)
 #endif
 #ifndef BSP_CFG_OPTION_SETTING_OFS1
