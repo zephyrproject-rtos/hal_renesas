@@ -220,4 +220,10 @@ if(CONFIG_HAS_RENESAS_RX_FSP)
 			fsp/src/r_sci_b_uart/r_sci_b_uart.c
 		)
 	endif()
+
+	if(CONFIG_USE_RX_FSP_DAC_B)
+		zephyr_library_sources(
+			fsp/src/r_dac_b/r_dac_b.c
+		)
+	endif()
 endif()
