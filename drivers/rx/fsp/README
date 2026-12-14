@@ -66,3 +66,10 @@ Patch List:
    * Modify BSP_PRV_IELS_ENUM to use CONCAT instead of "##"
    Impacted files:
       zephyr/rx/rx_cfg/fsp_cfg/bsp/**/bsp_mcu_family_cfg.h
+
+   * Set `BSP_FEATURE_DAC_B_HAS_VOLTAGE_MODE_SELECTION` to indicate that the
+     OFSSEL bit is available, allowing FSP to enable DAC_B voltage mode selection
+     on RX74x
+   Impacted files:
+      drivers/rx/fsp/src/bsp/mcu/rx74m/bsp_feature.h
+      drivers/rx/fsp/src/bsp/mcu/rx74n/bsp_feature.h
