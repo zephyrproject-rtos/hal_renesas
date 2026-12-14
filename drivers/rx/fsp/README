@@ -62,3 +62,10 @@ Patch List:
      instead of legacy `.ram_code_from_flash`
    Impacted files:
       drivers/rx/fsp/inc/instances/r_mram.h
+
+   * Set `BSP_FEATURE_DAC_B_HAS_VOLTAGE_MODE_SELECTION` to indicate that the
+     OFSSEL bit is available, allowing FSP to enable DAC_B voltage mode selection
+     on RX74x
+   Impacted files:
+      drivers/rx/fsp/src/bsp/mcu/rx74m/bsp_feature.h
+      drivers/rx/fsp/src/bsp/mcu/rx74n/bsp_feature.h
