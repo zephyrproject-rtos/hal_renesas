@@ -9,7 +9,7 @@ void InitTarget(void)
 int SetupTarget(void)
 {
   JLINK_ExecCommand("SetResetType = 2");
-  erase_headers = @ERASE_HEADERS@;
+  erase_headers = @erase_headers@;
 
   return 0;
 }
