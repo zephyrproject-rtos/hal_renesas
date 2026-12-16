@@ -28,7 +28,13 @@
 
 /* Dual Mode Select Register */
 #if DT_NODE_HAS_STATUS_OKAY(DT_NODELABEL(option_setting_dualsel))
+#ifdef CONFIG_FLASH_RENESAS_RA_HP_DUAL_BANK
+/* BANKMD[2:0] = 000b: code flash dual bank mode */
+#define BSP_CFG_OPTION_SETTING_DUALSEL  (0xFFFFFFF8U | 0x0U)
+#else
+/* BANKMD[2:0] = 111b: code flash linear mode */
 #define BSP_CFG_OPTION_SETTING_DUALSEL  (0xFFFFFFF8U | 0x7U)
+#endif /* CONFIG_FLASH_RENESAS_RA_HP_DUAL_BANK */
 #endif /* option_setting_dualsel */
 
 #if DT_NODE_HAS_STATUS_OKAY(DT_NODELABEL(option_setting_ofs1))
@@ -73,9 +79,13 @@
 #endif
 #endif /* option_setting_ofs1_sel */
 
-/* Security Attribution for Bank Select Register */
+/*
+ * Security Attribution for Bank Select Register.
+ * BANKSWP[2:0] = 000b: the BANKSWP setting of BANKSEL_SEC (secure) is applied. Zephyr runs in the
+ * secure state, the BANKSWP bits of BANKSEL (non-secure) are not used.
+ */
 #if DT_NODE_HAS_STATUS_OKAY(DT_NODELABEL(option_setting_banksel_sel))
-#define BSP_CFG_OPTION_SETTING_BANKSEL_SEL  (0xFFFFFFFFU)
+#define BSP_CFG_OPTION_SETTING_BANKSEL_SEL  (0xFFFFFFF8U)
 #endif /* option_setting_banksel_sel */
 
 #if DT_NODE_HAS_STATUS_OKAY(DT_NODELABEL(option_setting_bps_sel))
