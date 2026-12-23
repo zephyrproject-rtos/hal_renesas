@@ -266,7 +266,7 @@
 #define BSP_FEATURE_DAC_B_UNIT_COUNT                                       (2UL)                               // Number of available DAC_B instance.
 #define BSP_FEATURE_DAC_B_OUTPUT_ENABLE                                    (1UL)                               // DAOE bit function is available.
 #define BSP_FEATURE_DAC_B_HAS_OUTPUT_AMPLIFIER                             (1UL)                               // DAAMP bit function is available.
-#define BSP_FEATURE_DAC_B_HAS_VOLTAGE_MODE_SELECTION                       (0UL)                               // Feature not available on this device.
+#define BSP_FEATURE_DAC_B_HAS_VOLTAGE_MODE_SELECTION                       (1UL)                               // OFSSEL bit function is available.
 #define BSP_FEATURE_DAC_HAS_CHARGEPUMP                                     (0UL)                               // Feature not available on this device.
 #define BSP_FEATURE_DAC_HAS_DA_AD_SYNCHRONIZE                              (0UL)                               // Feature not available on this device.
 #define BSP_FEATURE_DAC_HAS_DAVREFCR                                       (0UL)                               // Feature not available on this device.
