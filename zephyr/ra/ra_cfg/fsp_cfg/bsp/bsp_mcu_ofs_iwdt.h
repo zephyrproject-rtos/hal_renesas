@@ -15,6 +15,12 @@
   (IS_ENABLED(CONFIG_WDT_RENESAS_RA_IWDT_AUTO_START_MODE) ? 0 : 1)
 /* IWDTRSTIRQS: 0 = NMI/interrupt request, 1 = reset */
 #define IWDT_OFS_RSTIRQS (IS_ENABLED(CONFIG_WDT_RENESAS_RA_IWDT_NMI) ? 0 : 1)
+/*
+ * IWDTSTPCTL: 0 = keep counting in Sleep, Snooze and Software Standby modes,
+ * 1 = stop counting. It is only used in auto start mode. In register start mode
+ * the sleep behaviour is selected by IWDTCSTPR.SLCSTP at runtime.
+ */
+#define IWDT_OFS_STPCTL (0)
 
 #if defined(CONFIG_WDT_RENESAS_RA_IWDT_AUTO_START_MODE)
 
@@ -65,6 +71,7 @@
  * defaults). */
 #define IWDT_OFS_STRT (1)
 #define IWDT_OFS_RSTIRQS (1)
+#define IWDT_OFS_STPCTL (1)
 #define IWDT_OFS_TOPS (3)
 #define IWDT_OFS_CKS (0xF)
 #define IWDT_OFS_RPES (3)
@@ -83,11 +90,9 @@
 #define OFS_IWDT_BASE 0xA001A001
 #endif
 
-/* IWDTSTPCTL (bit 14) is fixed to 1: IWDT stops counting in
- * Sleep/Snooze/Software Standby. */
 #define OFS_IWDT                                                               \
-  (OFS_IWDT_BASE | IWDT_OFS_STRT << 1 | IWDT_OFS_TOPS << 2 |                   \
-   IWDT_OFS_CKS << 4 | IWDT_OFS_RPES << 8 | IWDT_OFS_RPSS << 10 |              \
-   IWDT_OFS_RSTIRQS << 12 | 1 << 14)
+	(OFS_IWDT_BASE | IWDT_OFS_STRT << 1 | IWDT_OFS_TOPS << 2 |                   \
+	 IWDT_OFS_CKS << 4 | IWDT_OFS_RPES << 8 | IWDT_OFS_RPSS << 10 |              \
+	 IWDT_OFS_RSTIRQS << 12 | IWDT_OFS_STPCTL << 14)
 
 #endif /* BSP_MCU_OFS_IWDT_H_ */
