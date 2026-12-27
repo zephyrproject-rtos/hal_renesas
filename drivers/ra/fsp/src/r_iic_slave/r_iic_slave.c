@@ -553,8 +553,8 @@ static void iic_slave_notify (iic_slave_instance_ctrl_t * const p_ctrl, i2c_slav
     /* Check if the transaction ended with a stop (or restart) */
     if (p_ctrl->transaction_completed)
     {
-        /* Clear all status flags */
-        p_ctrl->p_reg->ICSR2 = 0x00;
+        /* Clear all status flags, except RDRF: if it is set, the address of the next transaction has been received */
+        p_ctrl->p_reg->ICSR2 = (uint8_t) R_IIC0_ICSR2_RDRF_Msk;
     }
     /*
      * Since the transaction resulted in an error or is not completed at the master (this is a bus hang situation)
