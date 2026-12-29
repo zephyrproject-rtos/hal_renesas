@@ -8,6 +8,30 @@
 
 #ifndef BSP_MCU_OFS_CFG_H_
 #define BSP_MCU_OFS_CFG_H_
+
+/* LVD0 configuration, ENABLE is the LVDAS bit: 0 = reset enabled, 1 = disabled */
+#if defined(CONFIG_RENESAS_RA_LVD0_DISABLE)
+#define BSP_CFG_LVD0_ENABLE 1U
+#define BSP_CFG_LVD0_THRESHOLD 2U
+#else
+#define BSP_CFG_LVD0_ENABLE 0U
+#if defined(CONFIG_RENESAS_RA_LVD0_3880MV)
+#define BSP_CFG_LVD0_THRESHOLD 2U
+#elif defined(CONFIG_RENESAS_RA_LVD0_2910MV)
+#define BSP_CFG_LVD0_THRESHOLD 3U
+#elif defined(CONFIG_RENESAS_RA_LVD0_2620MV)
+#define BSP_CFG_LVD0_THRESHOLD 4U
+#elif defined(CONFIG_RENESAS_RA_LVD0_2330MV)
+#define BSP_CFG_LVD0_THRESHOLD 5U
+#elif defined(CONFIG_RENESAS_RA_LVD0_1860MV)
+#define BSP_CFG_LVD0_THRESHOLD 6U
+#elif defined(CONFIG_RENESAS_RA_LVD0_1650MV)
+#define BSP_CFG_LVD0_THRESHOLD 7U
+#else
+#error "No LVD0 detection voltage is selected"
+#endif
+#endif /* CONFIG_RENESAS_RA_LVD0_DISABLE */
+
 #ifndef BSP_CFG_OPTION_SETTING_OFS0
 /* RA0E1 OFS0 has no WDT field: bits 31:15 are all reserved and written as 1 */
 #define OFS_IWDT_BASE 0xFFFFA001
@@ -15,9 +39,10 @@
 #define BSP_CFG_OPTION_SETTING_OFS0  (OFS_IWDT)
 #endif
 #ifndef BSP_CFG_OPTION_SETTING_OFS1
-#define BSP_CFG_OPTION_SETTING_OFS1_NO_HOCOFRQ  (0xE0000FC3 | (1 <<2) | (6 << 3)  \
-                     | (1 << 15) | (0x3F << 22) | (0x01 << 16)  \
-                     | (1 << 28))
+#define BSP_CFG_OPTION_SETTING_OFS1_NO_HOCOFRQ \
+	(0xE0000FC3 | (BSP_CFG_LVD0_ENABLE << 2) | (BSP_CFG_LVD0_THRESHOLD << 3) \
+	 | (1 << 15) | (0x3F << 22) | (0x01 << 16) \
+	 | (1 << 28))
 
 #define BSP_CFG_OPTION_SETTING_OFS1  ((uint32_t) BSP_CFG_OPTION_SETTING_OFS1_NO_HOCOFRQ | ((uint32_t) BSP_CFG_HOCO_FREQUENCY << BSP_FEATURE_BSP_OFS1_HOCOFRQ_OFFSET))
 #endif
