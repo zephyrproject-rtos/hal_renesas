@@ -885,6 +885,9 @@ static fsp_err_t iic_master_run_hw_master (iic_master_instance_ctrl_t * const p_
      * to undesired interrupts in multi-master setups. */
     p_ctrl->p_reg->ICIER = IIC_MASTER_INTERRUPT_ENABLE_INIT_MASK | R_IIC0_ICIER_STIE_Msk | R_IIC0_ICIER_SPIE_Msk;
 
+    bool const restarted = p_ctrl->restarted;
+    p_ctrl->restarted = false;
+
     /* Enable TXI. This is treated differently to support restart functionality.
      * In case the previous IIC master transaction enabled restart, the queued TXI will fire at this point.
      *
@@ -895,14 +898,10 @@ static fsp_err_t iic_master_run_hw_master (iic_master_instance_ctrl_t * const p_
     NVIC_EnableIRQ(p_ctrl->p_cfg->txi_irq);
 
     /* If previous transaction did not end with restart, send a start condition */
-    if (!p_ctrl->restarted)
+    if (!restarted)
     {
         /* Request IIC to issue the start condition */
         p_ctrl->p_reg->ICCR2 = (uint8_t) IIC_MASTER_ICCR2_ST_BIT_MASK;
-    }
-    else
-    {
-        p_ctrl->restarted = false;
     }
 
     /*
