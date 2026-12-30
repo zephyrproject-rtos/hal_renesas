@@ -1166,9 +1166,9 @@ static void iic_master_tei_master (iic_master_instance_ctrl_t * p_ctrl)
  **********************************************************************************************************************/
 static void iic_master_err_master (iic_master_instance_ctrl_t * p_ctrl)
 {
-    /* Clear all the event flags except the receive data full, transmit end and transmit data empty flags*/
+    /* Clear the events: an late one after this read keeps its flag, and raises the interrupt again. */
     uint8_t errs_events = IIC_MASTER_STATUS_REGISTER_2_ERR_MASK & p_ctrl->p_reg->ICSR2;
-    p_ctrl->p_reg->ICSR2 &= (uint8_t) ~IIC_MASTER_STATUS_REGISTER_2_ERR_MASK;
+    p_ctrl->p_reg->ICSR2 = (uint8_t) ~errs_events;
 
     /* If the event was an error event, then handle it */
     if ((errs_events &
