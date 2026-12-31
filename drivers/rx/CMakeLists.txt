@@ -244,4 +244,10 @@ if(CONFIG_HAS_RENESAS_RX_FSP)
 			fsp/src/r_gpt/r_gpt.c
 		)
 	endif()
+
+	if(CONFIG_USE_RX_FSP_XSPI_CONTROLLER)
+		zephyr_library_sources(
+			fsp/src/r_xspi_controller/r_xspi_controller.c
+		)
+	endif()
 endif()
