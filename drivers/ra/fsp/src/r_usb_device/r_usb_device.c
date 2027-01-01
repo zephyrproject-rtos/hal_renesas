@@ -1063,7 +1063,11 @@ static inline bool pipe_xfer_out (usbd_instance_ctrl_t * const p_ctrl, uint8_t n
         pipe->buf = (uint8_t *) buf + len;
     }
 
-    *d0fifoctr = R_USB_D0FIFOCTR_BCLR_Msk;
+    /* conditionally clear the FIFO: only if packet is shorter than endpoint's max packet size */
+    if (len < mps)
+    {
+        *d0fifoctr = R_USB_D0FIFOCTR_BCLR_Msk;
+    }
 
     *d0fifosel = 0;
 
