@@ -9,6 +9,23 @@
 #ifndef BSP_MCU_OFS_CFG_H_
 #define BSP_MCU_OFS_CFG_H_
 
+/* LVD0 configuration, ENABLE is the LVDAS bit: 0 = reset enabled, 1 = disabled */
+#if defined(CONFIG_RENESAS_RA_LVD0_DISABLE)
+#define BSP_CFG_LVD0_ENABLE 1U
+#define BSP_CFG_LVD0_THRESHOLD 3U
+#else
+#define BSP_CFG_LVD0_ENABLE 0U
+#if defined(CONFIG_RENESAS_RA_LVD0_2940MV)
+#define BSP_CFG_LVD0_THRESHOLD 1U
+#elif defined(CONFIG_RENESAS_RA_LVD0_2870MV)
+#define BSP_CFG_LVD0_THRESHOLD 2U
+#elif defined(CONFIG_RENESAS_RA_LVD0_2800MV)
+#define BSP_CFG_LVD0_THRESHOLD 3U
+#else
+#error "No LVD0 detection voltage is selected"
+#endif
+#endif /* CONFIG_RENESAS_RA_LVD0_DISABLE */
+
 /* OFS0 WDT configurations */
 #ifdef CONFIG_WDT_RENESAS_RA_START_IN_BOOT
 #define WDTSTRT    (0)
@@ -19,7 +36,8 @@
 #include "../bsp_mcu_ofs_iwdt.h"
 #define OFS_WDT  (WDTSTRT << 17 | 3 << 18 | 15 << 20 | 3 << 24 | 3 << 26 | 1 << 28 | 1 << 30)
 #define BSP_CFG_OPTION_SETTING_OFS0  (OFS_IWDT | OFS_WDT)
-#define BSP_CFG_OPTION_SETTING_OFS1_NO_HOCOFRQ (0xFFFFF8F8 | (1 <<2) | (3) | (1 << 8))
+#define BSP_CFG_OPTION_SETTING_OFS1_NO_HOCOFRQ \
+	(0xFFFFF8F8 | (BSP_CFG_LVD0_ENABLE << 2) | BSP_CFG_LVD0_THRESHOLD | (1 << 8))
 
 #define BSP_CFG_OPTION_SETTING_OFS1  ((uint32_t) BSP_CFG_OPTION_SETTING_OFS1_NO_HOCOFRQ | ((uint32_t) BSP_CFG_HOCO_FREQUENCY << BSP_FEATURE_BSP_OFS1_HOCOFRQ_OFFSET))
 

@@ -9,6 +9,33 @@
 #ifndef BSP_MCU_OFS_CFG_H_
 #define BSP_MCU_OFS_CFG_H_
 
+/* LVD0 configuration, ENABLE is the PVDAS bit: 0 = reset enabled, 1 = disabled */
+#if defined(CONFIG_RENESAS_RA_LVD0_DISABLE)
+#define BSP_CFG_LVD0_ENABLE 1U
+#define BSP_CFG_LVD0_THRESHOLD 7U
+#else
+#define BSP_CFG_LVD0_ENABLE 0U
+#if defined(CONFIG_RENESAS_RA_LVD0_2850MV)
+#define BSP_CFG_LVD0_THRESHOLD 0U
+#elif defined(CONFIG_RENESAS_RA_LVD0_2580MV)
+#define BSP_CFG_LVD0_THRESHOLD 1U
+#elif defined(CONFIG_RENESAS_RA_LVD0_2150MV)
+#define BSP_CFG_LVD0_THRESHOLD 2U
+#elif defined(CONFIG_RENESAS_RA_LVD0_2000MV)
+#define BSP_CFG_LVD0_THRESHOLD 3U
+#elif defined(CONFIG_RENESAS_RA_LVD0_1900MV)
+#define BSP_CFG_LVD0_THRESHOLD 4U
+#elif defined(CONFIG_RENESAS_RA_LVD0_1800MV)
+#define BSP_CFG_LVD0_THRESHOLD 5U
+#elif defined(CONFIG_RENESAS_RA_LVD0_1700MV)
+#define BSP_CFG_LVD0_THRESHOLD 6U
+#elif defined(CONFIG_RENESAS_RA_LVD0_1600MV)
+#define BSP_CFG_LVD0_THRESHOLD 7U
+#else
+#error "No LVD0 detection voltage is selected"
+#endif
+#endif /* CONFIG_RENESAS_RA_LVD0_DISABLE */
+
 #if DT_NODE_HAS_STATUS_OKAY(DT_NODELABEL(option_setting_ofs0))
 /* OFS0 WDT configurations */
 #ifdef CONFIG_WDT_RENESAS_RA_START_IN_BOOT
@@ -38,7 +65,9 @@
 #endif /* option_setting_dualsel */
 
 #if DT_NODE_HAS_STATUS_OKAY(DT_NODELABEL(option_setting_ofs1))
-#define BSP_CFG_OPTION_SETTING_OFS1_NO_HOCOFRQ (0xFCFFF0D0 | 1 <<3 | 7 | 1 << 5 | 1 << 8 | 1 << 24 | 0 << 25)
+#define BSP_CFG_OPTION_SETTING_OFS1_NO_HOCOFRQ \
+	(0xFCFFF0D0 | (BSP_CFG_LVD0_ENABLE << 3) | BSP_CFG_LVD0_THRESHOLD | 1 << 5 | \
+	 1 << 8 | 1 << 24 | 0 << 25)
 #define BSP_CFG_OPTION_SETTING_OFS1  ((uint32_t) BSP_CFG_OPTION_SETTING_OFS1_NO_HOCOFRQ | ((uint32_t) BSP_CFG_HOCO_FREQUENCY << BSP_FEATURE_BSP_OFS1_HOCOFRQ_OFFSET))
 #endif /* option_setting_ofs1 */
 
@@ -55,7 +84,9 @@
 #endif /* option_setting_pbps */
 
 #if DT_NODE_HAS_STATUS_OKAY(DT_NODELABEL(option_setting_ofs1_sec))
-#define BSP_CFG_OPTION_SETTING_OFS1_SEC_NO_HOCOFRQ (0xFCFFF0D0 | 1 <<3 | 7 | 1 << 5 | 1 << 8 | 1 << 24 | 0 << 25)
+#define BSP_CFG_OPTION_SETTING_OFS1_SEC_NO_HOCOFRQ \
+	(0xFCFFF0D0 | (BSP_CFG_LVD0_ENABLE << 3) | BSP_CFG_LVD0_THRESHOLD | 1 << 5 | \
+	 1 << 8 | 1 << 24 | 0 << 25)
 #define BSP_CFG_OPTION_SETTING_OFS1_SEC  ((uint32_t) BSP_CFG_OPTION_SETTING_OFS1_SEC_NO_HOCOFRQ | ((uint32_t) BSP_CFG_HOCO_FREQUENCY << BSP_FEATURE_BSP_OFS1_HOCOFRQ_OFFSET))
 #endif /* option_setting_ofs1_sec */
 
